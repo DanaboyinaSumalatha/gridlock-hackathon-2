@@ -1,3 +1,21 @@
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts";
+
+const trafficData = [
+  { time: "2 PM", traffic: 30 },
+  { time: "3 PM", traffic: 45 },
+  { time: "4 PM", traffic: 60 },
+  { time: "5 PM", traffic: 85 },
+  { time: "6 PM", traffic: 95 },
+];
+
 function App() {
   return (
     <div
@@ -198,6 +216,35 @@ function App() {
           >
             Get AI Recommendation
           </button>
+        </div>
+
+        {/* Traffic Analytics Chart */}
+        <div
+          style={{
+            marginTop: "40px",
+            background: "white",
+            padding: "20px",
+            borderRadius: "12px",
+            boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
+          }}
+        >
+          <h2>📊 Traffic Analytics</h2>
+
+          <div style={{ width: "100%", height: 300 }}>
+            <ResponsiveContainer>
+              <LineChart data={trafficData}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="time" />
+                <YAxis />
+                <Tooltip />
+                <Line
+                  type="monotone"
+                  dataKey="traffic"
+                  stroke="#2563eb"
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
         </div>
       </div>
     </div>
