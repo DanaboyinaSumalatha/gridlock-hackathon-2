@@ -8,6 +8,15 @@ import {
   ResponsiveContainer,
 } from "recharts";
 
+import {
+  MapContainer,
+  TileLayer,
+  Marker,
+  Popup,
+} from "react-leaflet";
+
+import "leaflet/dist/leaflet.css";
+
 const trafficData = [
   { time: "2 PM", traffic: 30 },
   { time: "3 PM", traffic: 45 },
@@ -244,6 +253,40 @@ function App() {
                 />
               </LineChart>
             </ResponsiveContainer>
+          </div>
+        </div>
+
+        {/* Live Map Section */}
+        <div
+          style={{
+            marginTop: "40px",
+            background: "white",
+            padding: "20px",
+            borderRadius: "12px",
+            boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
+          }}
+        >
+          <h2>🌍 Live Traffic Map</h2>
+
+          <div style={{ height: "400px", marginTop: "20px" }}>
+            <MapContainer
+              center={[12.9716, 77.5946]}
+              zoom={11}
+              style={{
+                height: "100%",
+                width: "100%",
+                borderRadius: "12px",
+              }}
+            >
+              <TileLayer
+                attribution='&copy; OpenStreetMap contributors'
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              />
+
+              <Marker position={[12.9716, 77.5946]}>
+                <Popup>Bengaluru Traffic Center 🚦</Popup>
+              </Marker>
+            </MapContainer>
           </div>
         </div>
       </div>
